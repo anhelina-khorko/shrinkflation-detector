@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "shrinkflation"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "62ee83a9-a589-57c4-af43-f7e5f96fd974"
+  }
+}

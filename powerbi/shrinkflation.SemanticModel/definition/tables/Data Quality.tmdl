@@ -1,0 +1,70 @@
+/// Records checked and failed per quality rule and category.
+table 'Data Quality'
+	lineageTag: d79dba21-33a0-55b7-83eb-1311d69217fb
+
+	column category
+		dataType: string
+		isHidden
+		lineageTag: 846627e3-611b-5724-8b5a-b0d0a7dcbe3d
+		summarizeBy: none
+		sourceColumn: category
+
+		annotation SummarizationSetBy = User
+
+	column Rule
+		dataType: string
+		lineageTag: 2a5f8e4a-9a32-5633-9c9f-4b4ad45ec55c
+		summarizeBy: none
+		sourceColumn: Rule
+
+		annotation SummarizationSetBy = User
+
+	column Severity
+		dataType: string
+		lineageTag: 7dc7fa49-85ec-5511-9027-4b8b06e28eb2
+		summarizeBy: none
+		sourceColumn: Severity
+
+		annotation SummarizationSetBy = User
+
+	column 'Rule Description'
+		dataType: string
+		lineageTag: 7901637e-9473-5b8a-a375-9357863aaa8f
+		summarizeBy: none
+		sourceColumn: Rule Description
+
+		annotation SummarizationSetBy = User
+
+	column 'Records Checked'
+		dataType: int64
+		formatString: #,0
+		lineageTag: 24cffffe-cf2b-5c32-9a3e-5ac95b235ac3
+		summarizeBy: none
+		sourceColumn: Records Checked
+
+		annotation SummarizationSetBy = User
+
+	column 'Records Failed'
+		dataType: int64
+		formatString: #,0
+		lineageTag: 9ccea3dd-9761-5fdd-a93f-3c21a4834424
+		summarizeBy: none
+		sourceColumn: Records Failed
+
+		annotation SummarizationSetBy = User
+
+	partition 'Data Quality' = m
+		mode: import
+		source =
+			let
+			    Source = Databricks.Catalogs(DatabricksHost, DatabricksHttpPath, [Catalog = null, Database = null, EnableAutomaticProxyDiscovery = null]),
+			    CatalogData = Source{[Name = DatabricksCatalog, Kind = "Database"]}[Data],
+			    SchemaData = CatalogData{[Name = DatabricksSchema, Kind = "Schema"]}[Data],
+			    Data = SchemaData{[Name = "gold_quality_summary", Kind = "Table"]}[Data],
+			    SelectedColumns = Table.SelectColumns(Data, {"category", "rule", "severity", "description", "records_checked", "records_failed"}),
+			    TypedColumns = Table.TransformColumnTypes(SelectedColumns, {{"category", type text}, {"rule", type text}, {"severity", type text}, {"description", type text}, {"records_checked", Int64.Type}, {"records_failed", Int64.Type}}),
+			    RenamedColumns = Table.RenameColumns(TypedColumns, {{"rule", "Rule"}, {"severity", "Severity"}, {"description", "Rule Description"}, {"records_checked", "Records Checked"}, {"records_failed", "Records Failed"}})
+			in
+			    RenamedColumns
+
+	annotation PBI_ResultType = Table

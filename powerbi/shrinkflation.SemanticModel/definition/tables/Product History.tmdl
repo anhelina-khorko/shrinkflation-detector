@@ -1,0 +1,156 @@
+/// SCD Type 2 history: one row per product version.
+table 'Product History'
+	lineageTag: 4e7ad4ad-661f-5bbe-b9c3-41cfb73a6cbc
+
+	column code
+		dataType: string
+		isHidden
+		lineageTag: d36a2454-8a21-507f-aad9-3689db1204d8
+		summarizeBy: none
+		sourceColumn: code
+
+		annotation SummarizationSetBy = User
+
+	column Version
+		dataType: int64
+		formatString: 0
+		lineageTag: cdc12de3-4316-505f-a088-7e0d22a187f0
+		summarizeBy: none
+		sourceColumn: Version
+
+		annotation SummarizationSetBy = User
+
+	column 'Valid From'
+		dataType: dateTime
+		formatString: yyyy-mm-dd hh:nn
+		lineageTag: e9f9fa73-ecb4-53ff-94b1-153dff9176c0
+		summarizeBy: none
+		sourceColumn: Valid From
+
+		annotation SummarizationSetBy = User
+
+	column 'Valid To'
+		dataType: dateTime
+		formatString: yyyy-mm-dd hh:nn
+		lineageTag: efa3a8f7-3647-5b3c-9502-5224999903e6
+		summarizeBy: none
+		sourceColumn: Valid To
+
+		annotation SummarizationSetBy = User
+
+	column 'Is Current'
+		dataType: boolean
+		lineageTag: bdbd3a55-2ded-53ee-8aac-8efdf05f56ac
+		summarizeBy: none
+		sourceColumn: Is Current
+
+		annotation SummarizationSetBy = User
+
+	column 'Product Name'
+		dataType: string
+		lineageTag: 3738461e-756a-5840-9e02-04e0a5d0b753
+		summarizeBy: none
+		sourceColumn: Product Name
+
+		annotation SummarizationSetBy = User
+
+	column Quantity
+		dataType: string
+		lineageTag: e72e6351-4a1b-5f05-aa06-f415dad2f4ac
+		summarizeBy: none
+		sourceColumn: Quantity
+
+		annotation SummarizationSetBy = User
+
+	column 'Quantity Value'
+		dataType: double
+		formatString: #,0.##
+		lineageTag: 173614f1-252e-5cdf-9321-a8aa146aff31
+		summarizeBy: none
+		sourceColumn: Quantity Value
+
+		annotation SummarizationSetBy = User
+
+	column 'Energy kcal'
+		dataType: double
+		formatString: 0.#
+		lineageTag: 5d85719a-3413-5f39-88e8-db3a256227c0
+		summarizeBy: none
+		sourceColumn: Energy kcal
+
+		annotation SummarizationSetBy = User
+
+	column 'Sugars g'
+		dataType: double
+		formatString: 0.0#
+		lineageTag: a4fd84bf-5055-587b-9812-798282ef4ebb
+		summarizeBy: none
+		sourceColumn: Sugars g
+
+		annotation SummarizationSetBy = User
+
+	column 'Fat g'
+		dataType: double
+		formatString: 0.0#
+		lineageTag: 6830cfbb-a5c3-52e3-ad0b-4016dcddf824
+		summarizeBy: none
+		sourceColumn: Fat g
+
+		annotation SummarizationSetBy = User
+
+	column 'Salt g'
+		dataType: double
+		formatString: 0.0##
+		lineageTag: f3ec961f-da4a-551e-9ea5-6ed62992e660
+		summarizeBy: none
+		sourceColumn: Salt g
+
+		annotation SummarizationSetBy = User
+
+	column 'Nutri-Score'
+		dataType: string
+		lineageTag: 133a8427-1666-5b1a-b5d4-a99f31a60fda
+		summarizeBy: none
+		sourceColumn: Nutri-Score
+
+		annotation SummarizationSetBy = User
+
+	column Additives
+		dataType: string
+		lineageTag: 554318b8-4875-56c6-9e8a-db1b3cba88c2
+		summarizeBy: none
+		sourceColumn: Additives
+
+		annotation SummarizationSetBy = User
+
+	column Editor
+		dataType: string
+		lineageTag: 89b18ffb-bf80-5c67-9021-548eb25df913
+		summarizeBy: none
+		sourceColumn: Editor
+
+		annotation SummarizationSetBy = User
+
+	column 'Editor Type'
+		dataType: string
+		lineageTag: 9ba7d0f2-9c1f-550a-aab4-e31af7131f9f
+		summarizeBy: none
+		sourceColumn: Editor Type
+
+		annotation SummarizationSetBy = User
+
+	partition 'Product History' = m
+		mode: import
+		source =
+			let
+			    Source = Databricks.Catalogs(DatabricksHost, DatabricksHttpPath, [Catalog = null, Database = null, EnableAutomaticProxyDiscovery = null]),
+			    CatalogData = Source{[Name = DatabricksCatalog, Kind = "Database"]}[Data],
+			    SchemaData = CatalogData{[Name = DatabricksSchema, Kind = "Schema"]}[Data],
+			    Data = SchemaData{[Name = "silver_product_history", Kind = "Table"]}[Data],
+			    SelectedColumns = Table.SelectColumns(Data, {"code", "version", "valid_from", "valid_to", "is_current", "product_name", "quantity_label", "quantity_value", "energy_kcal_100g", "sugars_100g", "fat_100g", "salt_100g", "nutriscore_grade", "additives", "last_modified_by", "editor_type"}),
+			    TypedColumns = Table.TransformColumnTypes(SelectedColumns, {{"code", type text}, {"version", Int64.Type}, {"valid_from", type datetime}, {"valid_to", type datetime}, {"is_current", type logical}, {"product_name", type text}, {"quantity_label", type text}, {"quantity_value", type number}, {"energy_kcal_100g", type number}, {"sugars_100g", type number}, {"fat_100g", type number}, {"salt_100g", type number}, {"nutriscore_grade", type text}, {"additives", type text}, {"last_modified_by", type text}, {"editor_type", type text}}),
+			    RenamedColumns = Table.RenameColumns(TypedColumns, {{"version", "Version"}, {"valid_from", "Valid From"}, {"valid_to", "Valid To"}, {"is_current", "Is Current"}, {"product_name", "Product Name"}, {"quantity_label", "Quantity"}, {"quantity_value", "Quantity Value"}, {"energy_kcal_100g", "Energy kcal"}, {"sugars_100g", "Sugars g"}, {"fat_100g", "Fat g"}, {"salt_100g", "Salt g"}, {"nutriscore_grade", "Nutri-Score"}, {"additives", "Additives"}, {"last_modified_by", "Editor"}, {"editor_type", "Editor Type"}})
+			in
+			    RenamedColumns
+
+	annotation PBI_ResultType = Table

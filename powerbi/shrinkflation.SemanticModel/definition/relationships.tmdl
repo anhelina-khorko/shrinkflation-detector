@@ -1,0 +1,23 @@
+relationship 54cef1b0-a3a6-551e-ae78-b401fe3f9896
+	fromColumn: Products.Category
+	toColumn: Category.Category
+
+relationship c76241dc-ec4e-5885-a996-9ffcb6113f4a
+	fromColumn: 'Change Events'.code
+	toColumn: Products.Barcode
+
+relationship 6b97a011-3db4-5204-885d-0d626f20c94e
+	fromColumn: 'Shrinkflation Candidates'.code
+	toColumn: Products.Barcode
+
+relationship 61182be7-0312-506d-8d46-8491d853adab
+	fromColumn: 'Product History'.code
+	toColumn: Products.Barcode
+
+relationship d70de3fa-49ca-52c0-a0a3-0d4f81ced5e6
+	fromColumn: 'Category Trends'.category
+	toColumn: Category.Category
+
+relationship 5986e7fe-b17e-514b-9dad-aa7af8bf52f3
+	fromColumn: 'Data Quality'.category
+	toColumn: Category.Category

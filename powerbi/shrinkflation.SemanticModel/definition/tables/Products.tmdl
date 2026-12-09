@@ -1,0 +1,112 @@
+/// Current version of every tracked product.
+table Products
+	lineageTag: 460e1bcd-851d-5f40-84ca-24243738e7a1
+
+	column Barcode
+		dataType: string
+		lineageTag: 621397d6-9eda-5e7c-9e0f-699fea6c10b2
+		summarizeBy: none
+		sourceColumn: Barcode
+
+		annotation SummarizationSetBy = User
+
+	column Product
+		dataType: string
+		lineageTag: ec79727c-5cf7-56ac-b51b-871095fc5e31
+		summarizeBy: none
+		sourceColumn: Product
+
+		annotation SummarizationSetBy = User
+
+	column Brand
+		dataType: string
+		lineageTag: 0ae791ff-aabd-5fcc-b88e-ba16648e3623
+		summarizeBy: none
+		sourceColumn: Brand
+
+		annotation SummarizationSetBy = User
+
+	column Category
+		dataType: string
+		lineageTag: 353a7d14-00b4-566e-8a16-44fc51cd200e
+		summarizeBy: none
+		sourceColumn: Category
+
+		annotation SummarizationSetBy = User
+
+	column Country
+		dataType: string
+		dataCategory: Country
+		lineageTag: bb56bf6d-ba5b-563c-8852-8230b166409c
+		summarizeBy: none
+		sourceColumn: Country
+
+		annotation SummarizationSetBy = User
+
+	column Quantity
+		dataType: string
+		lineageTag: 712cd623-f057-53dc-8aee-dcb7d1e36ac6
+		summarizeBy: none
+		sourceColumn: Quantity
+
+		annotation SummarizationSetBy = User
+
+	column 'Nutri-Score'
+		dataType: string
+		lineageTag: befc36a9-0a26-5a45-9f51-ea7915ece21a
+		summarizeBy: none
+		sourceColumn: Nutri-Score
+
+		annotation SummarizationSetBy = User
+
+	column Versions
+		dataType: int64
+		formatString: 0
+		lineageTag: 52d10162-e63e-5821-9ac9-bf56214c1bd5
+		summarizeBy: none
+		sourceColumn: Versions
+
+		annotation SummarizationSetBy = User
+
+	column 'First Seen'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 6e378446-8086-53ee-bb4b-89cc3ac5bc22
+		summarizeBy: none
+		sourceColumn: First Seen
+
+		annotation SummarizationSetBy = User
+
+	column 'Last Changed'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 2b406338-b82e-5fa3-98d0-1d23a0ff417d
+		summarizeBy: none
+		sourceColumn: Last Changed
+
+		annotation SummarizationSetBy = User
+
+	column 'Product URL'
+		dataType: string
+		dataCategory: WebUrl
+		lineageTag: d5e6d420-2f2c-5732-a251-8673e73f0772
+		summarizeBy: none
+		sourceColumn: Product URL
+
+		annotation SummarizationSetBy = User
+
+	partition Products = m
+		mode: import
+		source =
+			let
+			    Source = Databricks.Catalogs(DatabricksHost, DatabricksHttpPath, [Catalog = null, Database = null, EnableAutomaticProxyDiscovery = null]),
+			    CatalogData = Source{[Name = DatabricksCatalog, Kind = "Database"]}[Data],
+			    SchemaData = CatalogData{[Name = DatabricksSchema, Kind = "Schema"]}[Data],
+			    Data = SchemaData{[Name = "gold_products", Kind = "Table"]}[Data],
+			    SelectedColumns = Table.SelectColumns(Data, {"code", "product_name", "brands", "category", "country", "quantity_label", "nutriscore_grade", "versions", "first_seen_at", "last_changed_at", "product_url"}),
+			    TypedColumns = Table.TransformColumnTypes(SelectedColumns, {{"code", type text}, {"product_name", type text}, {"brands", type text}, {"category", type text}, {"country", type text}, {"quantity_label", type text}, {"nutriscore_grade", type text}, {"versions", Int64.Type}, {"first_seen_at", type datetime}, {"last_changed_at", type datetime}, {"product_url", type text}}),
+			    RenamedColumns = Table.RenameColumns(TypedColumns, {{"code", "Barcode"}, {"product_name", "Product"}, {"brands", "Brand"}, {"category", "Category"}, {"country", "Country"}, {"quantity_label", "Quantity"}, {"nutriscore_grade", "Nutri-Score"}, {"versions", "Versions"}, {"first_seen_at", "First Seen"}, {"last_changed_at", "Last Changed"}, {"product_url", "Product URL"}})
+			in
+			    RenamedColumns
+
+	annotation PBI_ResultType = Table

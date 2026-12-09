@@ -1,0 +1,24 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+queryGroup Parameters
+
+	annotation PBI_QueryGroupOrder = 0
+
+annotation PBI_QueryOrder = ["DatabricksHost", "DatabricksHttpPath", "DatabricksCatalog", "DatabricksSchema", "Category", "Products", "Change Events", "Shrinkflation Candidates", "Category Trends", "Data Quality", "Product History", "Key Measures"]
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+ref table Category
+ref table Products
+ref table 'Change Events'
+ref table 'Shrinkflation Candidates'
+ref table 'Category Trends'
+ref table 'Data Quality'
+ref table 'Product History'
+ref table 'Key Measures'

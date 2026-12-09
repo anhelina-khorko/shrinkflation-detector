@@ -1,0 +1,164 @@
+/// One row per changed field between two product versions, with the AI label.
+table 'Change Events'
+	lineageTag: e3b0eead-28c3-5cab-8fa9-cf4b61836f1e
+
+	column event_id
+		dataType: string
+		isHidden
+		lineageTag: 4073c97f-d1b5-5c6b-80fa-b0d65aef4572
+		summarizeBy: none
+		sourceColumn: event_id
+
+		annotation SummarizationSetBy = User
+
+	column code
+		dataType: string
+		isHidden
+		lineageTag: b39408ba-115c-59af-92e8-3b155177c2e3
+		summarizeBy: none
+		sourceColumn: code
+
+		annotation SummarizationSetBy = User
+
+	column Version
+		dataType: int64
+		formatString: 0
+		lineageTag: b580ffaf-6c47-52ca-9056-6aa2492c52f7
+		summarizeBy: none
+		sourceColumn: Version
+
+		annotation SummarizationSetBy = User
+
+	column Field
+		dataType: string
+		lineageTag: 1cd27822-def9-52f9-8496-c02db41a6f47
+		summarizeBy: none
+		sourceColumn: Field
+
+		annotation SummarizationSetBy = User
+
+	column 'Field Group'
+		dataType: string
+		lineageTag: 09959cb8-e0e7-5357-b9af-4e4a8356fd1b
+		summarizeBy: none
+		sourceColumn: Field Group
+
+		annotation SummarizationSetBy = User
+
+	column 'Old Value'
+		dataType: string
+		lineageTag: f7ee6c83-a28e-52c0-bc73-0385ad2e95f7
+		summarizeBy: none
+		sourceColumn: Old Value
+
+		annotation SummarizationSetBy = User
+
+	column 'New Value'
+		dataType: string
+		lineageTag: 19665347-213d-5c84-8fe5-a0bb01378bce
+		summarizeBy: none
+		sourceColumn: New Value
+
+		annotation SummarizationSetBy = User
+
+	column 'Change %'
+		dataType: double
+		formatString: 0.0
+		lineageTag: 71456eea-1adc-5af7-a4c5-970042a674f5
+		summarizeBy: none
+		sourceColumn: Change %
+
+		annotation SummarizationSetBy = User
+
+	column 'Detected At'
+		dataType: dateTime
+		formatString: yyyy-mm-dd hh:nn
+		lineageTag: 7e8ec13b-97a6-560d-9c74-20ad3bef0adf
+		summarizeBy: none
+		sourceColumn: Detected At
+
+		annotation SummarizationSetBy = User
+
+	column 'Detected Week'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 51330188-2de2-58cd-a4cc-6868bd1b85fe
+		summarizeBy: none
+		sourceColumn: Detected Week
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Editor
+		dataType: string
+		lineageTag: bd42be56-5a55-5551-9d50-63a3313e9d17
+		summarizeBy: none
+		sourceColumn: Editor
+
+		annotation SummarizationSetBy = User
+
+	column 'Editor Type'
+		dataType: string
+		lineageTag: ec4d45d4-d4d1-51fe-96c2-5bb0acfc75cf
+		summarizeBy: none
+		sourceColumn: Editor Type
+
+		annotation SummarizationSetBy = User
+
+	column 'Reformulation Candidate'
+		dataType: boolean
+		lineageTag: a9f0b234-c3fa-5b46-90e0-f8e088aaf610
+		summarizeBy: none
+		sourceColumn: Reformulation Candidate
+
+		annotation SummarizationSetBy = User
+
+	column Reverted
+		dataType: boolean
+		lineageTag: 50242b88-4c68-52de-b40b-bd36ec9db50b
+		summarizeBy: none
+		sourceColumn: Reverted
+
+		annotation SummarizationSetBy = User
+
+	column 'AI Label'
+		dataType: string
+		lineageTag: 026a77ca-71c2-54ef-b82e-77dd2e3ceb77
+		summarizeBy: none
+		sourceColumn: AI Label
+
+		annotation SummarizationSetBy = User
+
+	column 'Label Confidence'
+		dataType: double
+		formatString: 0.00
+		lineageTag: 693db5a3-f0e0-5ec0-b887-2023c7108e09
+		summarizeBy: none
+		sourceColumn: Label Confidence
+
+		annotation SummarizationSetBy = User
+
+	column 'Label Method'
+		dataType: string
+		lineageTag: 9a1ade8d-dd7e-50ff-971d-20a1732a7c9e
+		summarizeBy: none
+		sourceColumn: Label Method
+
+		annotation SummarizationSetBy = User
+
+	partition 'Change Events' = m
+		mode: import
+		source =
+			let
+			    Source = Databricks.Catalogs(DatabricksHost, DatabricksHttpPath, [Catalog = null, Database = null, EnableAutomaticProxyDiscovery = null]),
+			    CatalogData = Source{[Name = DatabricksCatalog, Kind = "Database"]}[Data],
+			    SchemaData = CatalogData{[Name = DatabricksSchema, Kind = "Schema"]}[Data],
+			    Data = SchemaData{[Name = "gold_change_events_labeled", Kind = "View"]}[Data],
+			    SelectedColumns = Table.SelectColumns(Data, {"event_id", "code", "version", "field", "field_group", "old_value", "new_value", "pct_change", "detected_at", "detected_week", "editor", "editor_type", "is_reformulation_candidate", "is_reverted", "label", "confidence", "label_method"}),
+			    TypedColumns = Table.TransformColumnTypes(SelectedColumns, {{"event_id", type text}, {"code", type text}, {"version", Int64.Type}, {"field", type text}, {"field_group", type text}, {"old_value", type text}, {"new_value", type text}, {"pct_change", type number}, {"detected_at", type datetime}, {"detected_week", type date}, {"editor", type text}, {"editor_type", type text}, {"is_reformulation_candidate", type logical}, {"is_reverted", type logical}, {"label", type text}, {"confidence", type number}, {"label_method", type text}}),
+			    RenamedColumns = Table.RenameColumns(TypedColumns, {{"version", "Version"}, {"field", "Field"}, {"field_group", "Field Group"}, {"old_value", "Old Value"}, {"new_value", "New Value"}, {"pct_change", "Change %"}, {"detected_at", "Detected At"}, {"detected_week", "Detected Week"}, {"editor", "Editor"}, {"editor_type", "Editor Type"}, {"is_reformulation_candidate", "Reformulation Candidate"}, {"is_reverted", "Reverted"}, {"label", "AI Label"}, {"confidence", "Label Confidence"}, {"label_method", "Label Method"}})
+			in
+			    RenamedColumns
+
+	annotation PBI_ResultType = Table

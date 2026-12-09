@@ -1,0 +1,98 @@
+/// Pack size went down while name, brand, category and nutrients per 100 g stayed the same.
+table 'Shrinkflation Candidates'
+	lineageTag: 242c3713-fcd4-5e6b-a5b8-2a032628dc43
+
+	column code
+		dataType: string
+		isHidden
+		lineageTag: cd023cb4-2752-518d-85ba-cbe3d33ed8df
+		summarizeBy: none
+		sourceColumn: code
+
+		annotation SummarizationSetBy = User
+
+	column 'Old Quantity'
+		dataType: string
+		lineageTag: efff348a-aba1-5854-b890-293797ab8dfe
+		summarizeBy: none
+		sourceColumn: Old Quantity
+
+		annotation SummarizationSetBy = User
+
+	column 'New Quantity'
+		dataType: string
+		lineageTag: a99a0b1a-7439-5cbc-9d3d-86a41b5fe9ac
+		summarizeBy: none
+		sourceColumn: New Quantity
+
+		annotation SummarizationSetBy = User
+
+	column 'Pack Size Change %'
+		dataType: double
+		formatString: 0.0
+		lineageTag: 5ac01000-9052-5ab1-a24a-404e73042ccf
+		summarizeBy: none
+		sourceColumn: Pack Size Change %
+
+		annotation SummarizationSetBy = User
+
+	column 'Detected At'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 8d78388f-7ab8-5842-8619-4a5bc5ecf663
+		summarizeBy: none
+		sourceColumn: Detected At
+
+		annotation SummarizationSetBy = User
+
+	column 'Detected Week'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: df5de6ae-79fc-598c-97af-1d6b2d6ed804
+		summarizeBy: none
+		sourceColumn: Detected Week
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Editor Type'
+		dataType: string
+		lineageTag: 3408484a-9ed5-524b-a50c-7334a9f17ba7
+		summarizeBy: none
+		sourceColumn: Editor Type
+
+		annotation SummarizationSetBy = User
+
+	column 'Strong Candidate'
+		dataType: boolean
+		lineageTag: 04f41442-42c5-5fd8-a386-a5d7214f71bf
+		summarizeBy: none
+		sourceColumn: Strong Candidate
+
+		annotation SummarizationSetBy = User
+
+	column 'Product URL'
+		dataType: string
+		dataCategory: WebUrl
+		lineageTag: ddbd81fc-7fc8-524b-8a70-11ebe0479e2c
+		summarizeBy: none
+		sourceColumn: Product URL
+
+		annotation SummarizationSetBy = User
+
+	partition 'Shrinkflation Candidates' = m
+		mode: import
+		source =
+			let
+			    Source = Databricks.Catalogs(DatabricksHost, DatabricksHttpPath, [Catalog = null, Database = null, EnableAutomaticProxyDiscovery = null]),
+			    CatalogData = Source{[Name = DatabricksCatalog, Kind = "Database"]}[Data],
+			    SchemaData = CatalogData{[Name = DatabricksSchema, Kind = "Schema"]}[Data],
+			    Data = SchemaData{[Name = "gold_shrinkflation_candidates", Kind = "Table"]}[Data],
+			    SelectedColumns = Table.SelectColumns(Data, {"code", "old_quantity", "new_quantity", "pct_change", "detected_at", "detected_week", "editor_type", "is_strong_candidate", "product_url"}),
+			    TypedColumns = Table.TransformColumnTypes(SelectedColumns, {{"code", type text}, {"old_quantity", type text}, {"new_quantity", type text}, {"pct_change", type number}, {"detected_at", type datetime}, {"detected_week", type date}, {"editor_type", type text}, {"is_strong_candidate", type logical}, {"product_url", type text}}),
+			    RenamedColumns = Table.RenameColumns(TypedColumns, {{"old_quantity", "Old Quantity"}, {"new_quantity", "New Quantity"}, {"pct_change", "Pack Size Change %"}, {"detected_at", "Detected At"}, {"detected_week", "Detected Week"}, {"editor_type", "Editor Type"}, {"is_strong_candidate", "Strong Candidate"}, {"product_url", "Product URL"}})
+			in
+			    RenamedColumns
+
+	annotation PBI_ResultType = Table

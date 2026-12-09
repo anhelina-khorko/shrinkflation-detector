@@ -1,0 +1,257 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "name": "versions",
+  "position": {
+    "x": 24,
+    "y": 196,
+    "z": 5000,
+    "width": 1232,
+    "height": 250,
+    "tabOrder": 5000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Product History"
+                    }
+                  },
+                  "Property": "Version"
+                }
+              },
+              "queryRef": "Product History.Version",
+              "nativeQueryRef": "Version"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Product History"
+                    }
+                  },
+                  "Property": "Valid From"
+                }
+              },
+              "queryRef": "Product History.Valid From",
+              "nativeQueryRef": "Valid From"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Product History"
+                    }
+                  },
+                  "Property": "Valid To"
+                }
+              },
+              "queryRef": "Product History.Valid To",
+              "nativeQueryRef": "Valid To"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Product History"
+                    }
+                  },
+                  "Property": "Quantity"
+                }
+              },
+              "queryRef": "Product History.Quantity",
+              "nativeQueryRef": "Quantity"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Product History"
+                    }
+                  },
+                  "Property": "Energy kcal"
+                }
+              },
+              "queryRef": "Product History.Energy kcal",
+              "nativeQueryRef": "Energy kcal"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Product History"
+                    }
+                  },
+                  "Property": "Sugars g"
+                }
+              },
+              "queryRef": "Product History.Sugars g",
+              "nativeQueryRef": "Sugars g"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Product History"
+                    }
+                  },
+                  "Property": "Fat g"
+                }
+              },
+              "queryRef": "Product History.Fat g",
+              "nativeQueryRef": "Fat g"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Product History"
+                    }
+                  },
+                  "Property": "Salt g"
+                }
+              },
+              "queryRef": "Product History.Salt g",
+              "nativeQueryRef": "Salt g"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Product History"
+                    }
+                  },
+                  "Property": "Nutri-Score"
+                }
+              },
+              "queryRef": "Product History.Nutri-Score",
+              "nativeQueryRef": "Nutri-Score"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Product History"
+                    }
+                  },
+                  "Property": "Additives"
+                }
+              },
+              "queryRef": "Product History.Additives",
+              "nativeQueryRef": "Additives"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Product History"
+                    }
+                  },
+                  "Property": "Editor"
+                }
+              },
+              "queryRef": "Product History.Editor",
+              "nativeQueryRef": "Editor"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Product History"
+                  }
+                },
+                "Property": "Version"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ],
+        "isDefaultSort": false
+      }
+    },
+    "objects": {
+      "columnHeaders": [
+        {
+          "properties": {
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#666666'"
+                    }
+                  }
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "total": [
+        {
+          "properties": {
+            "totals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Versions'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

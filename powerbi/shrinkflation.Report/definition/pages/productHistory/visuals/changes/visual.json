@@ -1,0 +1,190 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "name": "changes",
+  "position": {
+    "x": 440,
+    "y": 460,
+    "z": 7000,
+    "width": 816,
+    "height": 248,
+    "tabOrder": 7000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Change Events"
+                    }
+                  },
+                  "Property": "Detected At"
+                }
+              },
+              "queryRef": "Change Events.Detected At",
+              "nativeQueryRef": "Detected At",
+              "displayName": "Detected"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Change Events"
+                    }
+                  },
+                  "Property": "Field"
+                }
+              },
+              "queryRef": "Change Events.Field",
+              "nativeQueryRef": "Field"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Change Events"
+                    }
+                  },
+                  "Property": "Old Value"
+                }
+              },
+              "queryRef": "Change Events.Old Value",
+              "nativeQueryRef": "Old Value",
+              "displayName": "Old"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Change Events"
+                    }
+                  },
+                  "Property": "New Value"
+                }
+              },
+              "queryRef": "Change Events.New Value",
+              "nativeQueryRef": "New Value",
+              "displayName": "New"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Change Events"
+                    }
+                  },
+                  "Property": "AI Label"
+                }
+              },
+              "queryRef": "Change Events.AI Label",
+              "nativeQueryRef": "AI Label"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Change Events"
+                    }
+                  },
+                  "Property": "Editor Type"
+                }
+              },
+              "queryRef": "Change Events.Editor Type",
+              "nativeQueryRef": "Editor Type"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Change Events"
+                  }
+                },
+                "Property": "Detected At"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": false
+      }
+    },
+    "objects": {
+      "columnHeaders": [
+        {
+          "properties": {
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#666666'"
+                    }
+                  }
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "total": [
+        {
+          "properties": {
+            "totals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Changes'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

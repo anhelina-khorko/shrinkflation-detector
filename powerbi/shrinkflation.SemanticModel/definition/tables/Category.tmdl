@@ -1,0 +1,18 @@
+/// The five product categories in scope.
+table Category
+	lineageTag: 75968e87-0df6-5b29-958e-28794366d12b
+
+	column Category
+		dataType: string
+		lineageTag: c81163bf-0414-5b98-bc1e-b32b0a5243db
+		summarizeBy: none
+		isDataTypeInferred
+		sourceColumn: [Category]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Category = calculated
+		mode: import
+		source = DATATABLE ( "Category", STRING, { { "Yogurts" }, { "Breakfast cereals" }, { "Chocolate" }, { "Crisps" }, { "Soft drinks" } } )
+
+	annotation PBI_Id = 423d6dce81065bd3bde8bd2a478a3dbe

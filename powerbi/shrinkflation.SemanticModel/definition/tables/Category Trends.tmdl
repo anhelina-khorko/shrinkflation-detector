@@ -1,0 +1,128 @@
+/// Weekly as-of averages per category and the share of products whose sugar changed vs 13 weeks earlier.
+table 'Category Trends'
+	lineageTag: 7f2c6cd0-5bfd-5ff4-87ad-d40ce7a9ef87
+
+	column Week
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 438e2bc7-9456-5043-9598-66125be958a0
+		summarizeBy: none
+		sourceColumn: Week
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column category
+		dataType: string
+		isHidden
+		lineageTag: 2a1be9e5-b4e7-5e32-bae3-bea8454dc67c
+		summarizeBy: none
+		sourceColumn: category
+
+		annotation SummarizationSetBy = User
+
+	column Products
+		dataType: int64
+		formatString: #,0
+		lineageTag: f0f29db6-d6eb-54cd-bd10-bbcf90c072a9
+		summarizeBy: none
+		sourceColumn: Products
+
+		annotation SummarizationSetBy = User
+
+	column avg_sugars_100g
+		dataType: double
+		isHidden
+		formatString: 0.00
+		lineageTag: 8701ad17-b11a-5f17-9882-05a407532424
+		summarizeBy: none
+		sourceColumn: avg_sugars_100g
+
+		annotation SummarizationSetBy = User
+
+	column avg_salt_100g
+		dataType: double
+		isHidden
+		formatString: 0.00
+		lineageTag: b63b9fe7-05c4-55bb-9bbe-609e3491cc16
+		summarizeBy: none
+		sourceColumn: avg_salt_100g
+
+		annotation SummarizationSetBy = User
+
+	column avg_fat_100g
+		dataType: double
+		isHidden
+		formatString: 0.00
+		lineageTag: 57e67175-9e7c-5171-8fb9-5cbf8b7152c8
+		summarizeBy: none
+		sourceColumn: avg_fat_100g
+
+		annotation SummarizationSetBy = User
+
+	column avg_saturated_fat_100g
+		dataType: double
+		isHidden
+		formatString: 0.00
+		lineageTag: 830d03cc-9174-5844-919a-decbcb2bd705
+		summarizeBy: none
+		sourceColumn: avg_saturated_fat_100g
+
+		annotation SummarizationSetBy = User
+
+	column avg_additives
+		dataType: double
+		isHidden
+		formatString: 0.00
+		lineageTag: e40ca5ed-eb63-5fba-bb7e-7b061f92840a
+		summarizeBy: none
+		sourceColumn: avg_additives
+
+		annotation SummarizationSetBy = User
+
+	column sugar_compared_13w
+		dataType: int64
+		isHidden
+		formatString: #,0
+		lineageTag: c8070365-ddf5-5eb8-aeed-57e3fcad993e
+		summarizeBy: none
+		sourceColumn: sugar_compared_13w
+
+		annotation SummarizationSetBy = User
+
+	column sugar_down_13w
+		dataType: int64
+		isHidden
+		formatString: #,0
+		lineageTag: d7978c3b-7ed2-5c55-abe9-f85584d1c23d
+		summarizeBy: none
+		sourceColumn: sugar_down_13w
+
+		annotation SummarizationSetBy = User
+
+	column sugar_up_13w
+		dataType: int64
+		isHidden
+		formatString: #,0
+		lineageTag: 1e8a5658-3ba0-5a70-958d-977ff30ecd5b
+		summarizeBy: none
+		sourceColumn: sugar_up_13w
+
+		annotation SummarizationSetBy = User
+
+	partition 'Category Trends' = m
+		mode: import
+		source =
+			let
+			    Source = Databricks.Catalogs(DatabricksHost, DatabricksHttpPath, [Catalog = null, Database = null, EnableAutomaticProxyDiscovery = null]),
+			    CatalogData = Source{[Name = DatabricksCatalog, Kind = "Database"]}[Data],
+			    SchemaData = CatalogData{[Name = DatabricksSchema, Kind = "Schema"]}[Data],
+			    Data = SchemaData{[Name = "gold_category_trends", Kind = "Table"]}[Data],
+			    SelectedColumns = Table.SelectColumns(Data, {"week_start", "category", "products", "avg_sugars_100g", "avg_salt_100g", "avg_fat_100g", "avg_saturated_fat_100g", "avg_additives", "sugar_compared_13w", "sugar_down_13w", "sugar_up_13w"}),
+			    TypedColumns = Table.TransformColumnTypes(SelectedColumns, {{"week_start", type date}, {"category", type text}, {"products", Int64.Type}, {"avg_sugars_100g", type number}, {"avg_salt_100g", type number}, {"avg_fat_100g", type number}, {"avg_saturated_fat_100g", type number}, {"avg_additives", type number}, {"sugar_compared_13w", Int64.Type}, {"sugar_down_13w", Int64.Type}, {"sugar_up_13w", Int64.Type}}),
+			    RenamedColumns = Table.RenameColumns(TypedColumns, {{"week_start", "Week"}, {"products", "Products"}})
+			in
+			    RenamedColumns
+
+	annotation PBI_ResultType = Table
