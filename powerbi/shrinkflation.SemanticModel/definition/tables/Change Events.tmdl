@@ -156,8 +156,9 @@ table 'Change Events'
 			    Data = SchemaData{[Name = "gold_change_events_labeled", Kind = "View"]}[Data],
 			    SelectedColumns = Table.SelectColumns(Data, {"event_id", "code", "version", "field", "field_group", "old_value", "new_value", "pct_change", "detected_at", "detected_week", "editor", "editor_type", "is_reformulation_candidate", "is_reverted", "label", "confidence", "label_method"}),
 			    TypedColumns = Table.TransformColumnTypes(SelectedColumns, {{"event_id", type text}, {"code", type text}, {"version", Int64.Type}, {"field", type text}, {"field_group", type text}, {"old_value", type text}, {"new_value", type text}, {"pct_change", type number}, {"detected_at", type datetime}, {"detected_week", type date}, {"editor", type text}, {"editor_type", type text}, {"is_reformulation_candidate", type logical}, {"is_reverted", type logical}, {"label", type text}, {"confidence", type number}, {"label_method", type text}}),
-			    RenamedColumns = Table.RenameColumns(TypedColumns, {{"version", "Version"}, {"field", "Field"}, {"field_group", "Field Group"}, {"old_value", "Old Value"}, {"new_value", "New Value"}, {"pct_change", "Change %"}, {"detected_at", "Detected At"}, {"detected_week", "Detected Week"}, {"editor", "Editor"}, {"editor_type", "Editor Type"}, {"is_reformulation_candidate", "Reformulation Candidate"}, {"is_reverted", "Reverted"}, {"label", "AI Label"}, {"confidence", "Label Confidence"}, {"label_method", "Label Method"}})
+			    RenamedColumns = Table.RenameColumns(TypedColumns, {{"version", "Version"}, {"field", "Field"}, {"field_group", "Field Group"}, {"old_value", "Old Value"}, {"new_value", "New Value"}, {"pct_change", "Change %"}, {"detected_at", "Detected At"}, {"detected_week", "Detected Week"}, {"editor", "Editor"}, {"editor_type", "Editor Type"}, {"is_reformulation_candidate", "Reformulation Candidate"}, {"is_reverted", "Reverted"}, {"label", "AI Label"}, {"confidence", "Label Confidence"}, {"label_method", "Label Method"}}),
+			    FilledLabels = Table.ReplaceValue(RenamedColumns, null, "not labeled", Replacer.ReplaceValue, {"AI Label"})
 			in
-			    RenamedColumns
+			    FilledLabels
 
 	annotation PBI_ResultType = Table

@@ -31,7 +31,7 @@ table 'Key Measures'
 		displayFolder: Changes
 		lineageTag: a9124b64-9a0a-58d1-8a8a-fbece46c46d4
 
-	measure 'Labeled Events' = CALCULATE ( [Change Events], NOT ISBLANK ( 'Change Events'[AI Label] ) )
+	measure 'Labeled Events' = CALCULATE ( [Change Events], 'Change Events'[AI Label] <> "not labeled" )
 		formatString: #,0
 		displayFolder: Changes
 		lineageTag: 011f1c61-6f7e-5711-8333-09e25d151ac2
@@ -49,7 +49,7 @@ table 'Key Measures'
 	measure 'Shrinkflation Candidates This Week' =
 			VAR LatestWeek = [Latest Week]
 			RETURN
-			    CALCULATE ( [Shrinkflation Candidates], 'Shrinkflation Candidates'[Detected Week] = LatestWeek )
+			    CALCULATE ( [Shrinkflation Candidates], 'Shrinkflation Candidates'[Detected Week] = LatestWeek ) + 0
 		formatString: #,0
 		displayFolder: Shrinkflation
 		lineageTag: 6e0e11a3-e890-5588-832a-7500898e7a68
