@@ -1,7 +1,6 @@
 import gzip
 import json
 import re
-import time
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -32,26 +31,19 @@ def landing_name(name):
     return name.replace(".json.gz", ".parquet")
 
 
-def download(name, folder, session=None, attempts=4):
+def download(name, folder, session=None):
     session = session or requests.Session()
     target = Path(folder) / name
-    if target.exists() and target.stat().st_size > 0:
+    if target.exists():
         return target
     target.parent.mkdir(parents=True, exist_ok=True)
     tmp = target.with_suffix(".part")
-    for attempt in range(1, attempts + 1):
-        try:
-            with session.get(f"{DELTA_BASE_URL}/{name}", headers={"User-Agent": USER_AGENT}, stream=True, timeout=120) as r:
-                r.raise_for_status()
-                with open(tmp, "wb") as f:
-                    for chunk in r.iter_content(chunk_size=1 << 20):
-                        f.write(chunk)
-            tmp.replace(target)
-            return target
-        except requests.RequestException:
-            if attempt == attempts:
-                raise
-            time.sleep(10 * attempt)
+    with session.get(f"{DELTA_BASE_URL}/{name}", headers={"User-Agent": USER_AGENT}, stream=True, timeout=120) as r:
+        r.raise_for_status()
+        with open(tmp, "wb") as f:
+            for chunk in r.iter_content(chunk_size=1 << 20):
+                f.write(chunk)
+    tmp.replace(target)
     return target
 
 

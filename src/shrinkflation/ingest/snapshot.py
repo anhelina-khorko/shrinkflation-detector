@@ -47,7 +47,7 @@ def filter_snapshot(parquet_path, threads=8):
         "where list_has_any(categories_tags, ?::varchar[])"
     )
     result = con.execute(query, [str(parquet_path), list(CATEGORIES)])
-    table = result.to_arrow_table() if hasattr(result, "to_arrow_table") else result.fetch_arrow_table()
+    table = result.to_arrow_table()
     return [from_snapshot_row(row) for row in table.to_pylist()]
 
 

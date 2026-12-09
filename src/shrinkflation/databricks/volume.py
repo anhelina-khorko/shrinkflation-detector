@@ -6,13 +6,8 @@ FOLDERS = ("snapshot", "delta")
 
 
 def list_landing(folder):
-    from databricks.sdk.errors import NotFound
-
     w = workspace()
-    try:
-        return [Path(e.path).name for e in w.files.list_directory_contents(volume_path(folder)) if not e.is_directory]
-    except NotFound:
-        return []
+    return [Path(e.path).name for e in w.files.list_directory_contents(volume_path(folder)) if not e.is_directory]
 
 
 def upload_file(local, folder):

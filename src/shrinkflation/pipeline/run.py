@@ -1,6 +1,5 @@
 import argparse
 import sys
-import traceback
 from datetime import datetime, timezone
 
 from pyspark.sql import functions as F
@@ -66,10 +65,7 @@ def run(spark, tables, gold_only=False, log=print):
         raise
     finally:
         stats["finished_at"] = datetime.now(timezone.utc)
-        try:
-            log_run(spark, tables, stats)
-        except Exception:
-            traceback.print_exc()
+        log_run(spark, tables, stats)
     return stats
 
 

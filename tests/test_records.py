@@ -8,7 +8,6 @@ from shrinkflation.ingest.records import (
     from_snapshot_row,
     in_scope,
     nutrients_from_aggregated_set,
-    nutrients_from_legacy,
 )
 from shrinkflation.transform import clean_record, hash_diff, primary_category
 
@@ -52,11 +51,6 @@ def test_aggregated_set_converts_mg_and_reads_kj():
 def test_aggregated_set_per_serving_is_ignored():
     nutrition = {"aggregated_set": {"per": "serving", "nutrients": {"sugars": {"value": 9, "unit": "g"}}}}
     assert nutrients_from_aggregated_set(nutrition) == {}
-
-
-def test_legacy_nutriments():
-    nutriments = {"sugars_100g": "12.5", "salt_100g": 0.3, "energy_100g": 1000, "sugars_serving": 4}
-    assert nutrients_from_legacy(nutriments) == {"sugars": 12.5, "salt": 0.3, "energy-kj": 1000.0}
 
 
 def test_snapshot_row_uses_main_language():

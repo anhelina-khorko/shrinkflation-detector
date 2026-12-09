@@ -78,19 +78,6 @@ def nutrients_from_aggregated_set(nutrition):
     return result
 
 
-def nutrients_from_legacy(nutriments):
-    result = {}
-    for name in NUTRIENTS:
-        value = _to_float((nutriments or {}).get(f"{name}_100g"))
-        if value is not None:
-            result[name] = value
-    if "energy-kj" not in result:
-        value = _to_float((nutriments or {}).get("energy_100g"))
-        if value is not None:
-            result["energy-kj"] = value
-    return result
-
-
 def nutrients_from_snapshot_list(items):
     result = {}
     for item in items or []:
@@ -119,10 +106,6 @@ def _localized(items, lang):
 
 def from_delta_json(product):
     nutrients = nutrients_from_aggregated_set(product.get("nutrition"))
-    source = "aggregated_set"
-    if not nutrients:
-        nutrients = nutrients_from_legacy(product.get("nutriments"))
-        source = "nutriments" if nutrients else None
     lang = _to_str(product.get("lang")) or _to_str(product.get("lc"))
     return {
         "code": _to_str(product.get("code")),
@@ -138,7 +121,7 @@ def from_delta_json(product):
         "ingredients_text": _to_str(product.get("ingredients_text")) or _to_str(product.get(f"ingredients_text_{lang}")),
         "nutriscore_grade": _to_str(product.get("nutriscore_grade")),
         "nutrients": nutrients,
-        "nutrition_source": source,
+        "nutrition_source": "aggregated_set" if nutrients else None,
         "last_modified_t": int(product["last_modified_t"]) if product.get("last_modified_t") else None,
         "last_modified_by": _to_str(product.get("last_modified_by")) or _to_str(product.get("last_editor")),
         "rev": int(product["rev"]) if product.get("rev") is not None else None,

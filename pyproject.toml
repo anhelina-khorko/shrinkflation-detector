@@ -10,7 +10,7 @@ requires-python = ">=3.11"
 dependencies = []
 
 [project.optional-dependencies]
-ingest = ["requests>=2.32", "pyarrow>=17", "pandas>=2.2", "duckdb>=1.1", "databricks-sdk>=0.40"]
+ingest = ["requests>=2.32", "pyarrow>=17", "pandas>=2.2", "duckdb>=2.0", "databricks-sdk>=0.40"]
 spark = ["pyspark>=3.5", "delta-spark>=3.2"]
 ai = ["torch>=2.5", "transformers>=4.46", "accelerate>=1.0", "scikit-learn>=1.5"]
 dev = ["pytest>=8.3"]
