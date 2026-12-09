@@ -1,0 +1,37 @@
+name: Daily pipeline
+
+on:
+  schedule:
+    - cron: "30 7 * * *"
+  workflow_dispatch:
+
+concurrency: daily-pipeline
+
+jobs:
+  pipeline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    env:
+      DATABRICKS_HOST: ${{ secrets.DATABRICKS_HOST }}
+      DATABRICKS_TOKEN: ${{ secrets.DATABRICKS_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: hf-qwen2.5-1.5b-instruct
+      - run: pip install -e ".[ingest,ai]" --extra-index-url https://download.pytorch.org/whl/cpu
+      - name: Download new delta files
+        run: shrinkflation ingest-deltas --skip-uploaded
+      - name: Upload to the Databricks Volume
+        run: shrinkflation upload
+      - name: Deploy and run the Databricks job
+        run: |
+          shrinkflation deploy
+          shrinkflation run
+      - name: Label new change events
+        run: shrinkflation classify --days 30
