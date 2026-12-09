@@ -1,97 +1,84 @@
 table 'Key Measures'
 	lineageTag: 075f1f63-8544-502b-a8e3-854d3bd5d3bd
 
-	/// Products with a current version.
 	measure 'Products Tracked' = COUNTROWS ( Products )
 		formatString: #,0
 		displayFolder: Products
 		lineageTag: dd7e962c-7f92-5363-92a5-872bd39803e0
 
-	/// Rows in the SCD Type 2 history.
 	measure 'Product Versions' = COUNTROWS ( 'Product History' )
 		formatString: #,0
 		displayFolder: Products
 		lineageTag: a1593d62-60cb-589e-b8e4-67508368a2de
 
-	/// Changed fields between two versions.
 	measure 'Change Events' = COUNTROWS ( 'Change Events' )
 		formatString: #,0
 		displayFolder: Changes
 		lineageTag: 5edd7702-b2e8-5df3-96f4-543927b67656
 
-	/// Last week with detected changes.
 	measure 'Latest Week' = CALCULATE ( MAX ( 'Change Events'[Detected Week] ), ALL ( 'Change Events' ) )
 		formatString: yyyy-mm-dd
 		displayFolder: Changes
 		lineageTag: 46edc99d-950b-5de5-8616-8f16e25e6506
 
-	/// Changes labeled as real reformulation.
 	measure 'Real Reformulations' = CALCULATE ( [Change Events], 'Change Events'[AI Label] = "real reformulation" )
 		formatString: #,0
 		displayFolder: Changes
 		lineageTag: 7a7bf45b-6df4-567e-bc30-258f542923c8
 
-	/// Changes labeled as data correction.
 	measure 'Data Corrections' = CALCULATE ( [Change Events], 'Change Events'[AI Label] = "data correction" )
 		formatString: #,0
 		displayFolder: Changes
 		lineageTag: a9124b64-9a0a-58d1-8a8a-fbece46c46d4
 
-	/// Changes with a label.
 	measure 'Labeled Events' = CALCULATE ( [Change Events], NOT ISBLANK ( 'Change Events'[AI Label] ) )
 		formatString: #,0
 		displayFolder: Changes
 		lineageTag: 011f1c61-6f7e-5711-8333-09e25d151ac2
 
-	/// Share of labeled changes that are data corrections.
 	measure '% Data Corrections' = DIVIDE ( [Data Corrections], [Labeled Events] )
 		formatString: 0.0%
 		displayFolder: Changes
 		lineageTag: ffb06dd9-3cc2-5ad3-8f5e-78e9601c19ad
 
-	/// Pack size down at least 3%, same name, brand, category and nutrients; reverted edits and drops over 50% excluded.
 	measure 'Shrinkflation Candidates' = CALCULATE ( COUNTROWS ( 'Shrinkflation Candidates' ), 'Shrinkflation Candidates'[Strong Candidate] = TRUE () )
 		formatString: #,0
 		displayFolder: Shrinkflation
 		lineageTag: 3d9a732a-fad1-5719-b3c0-b45bb961d096
 
-	/// Candidates in the latest week with data.
-	measure 'Shrinkflation Candidates This Week' = CALCULATE ( [Shrinkflation Candidates], 'Shrinkflation Candidates'[Detected Week] = [Latest Week] )
+	measure 'Shrinkflation Candidates This Week' =
+			VAR LatestWeek = [Latest Week]
+			RETURN
+			    CALCULATE ( [Shrinkflation Candidates], 'Shrinkflation Candidates'[Detected Week] = LatestWeek )
 		formatString: #,0
 		displayFolder: Shrinkflation
 		lineageTag: 6e0e11a3-e890-5588-832a-7500898e7a68
 
-	/// Median change of the net quantity for strong candidates.
 	measure 'Median Pack Size Change %' = CALCULATE ( MEDIAN ( 'Shrinkflation Candidates'[Pack Size Change %] ), 'Shrinkflation Candidates'[Strong Candidate] = TRUE () ) / 100
 		formatString: 0.0%
 		displayFolder: Shrinkflation
 		lineageTag: 02533ed2-fe0f-5943-b3a0-c8ce9d8ec5fa
 
-	/// Average sugars per 100 g, weighted by products.
 	measure 'Avg Sugars g' = DIVIDE ( SUMX ( 'Category Trends', 'Category Trends'[avg_sugars_100g] * 'Category Trends'[Products] ), SUM ( 'Category Trends'[Products] ) )
 		formatString: 0.00
 		displayFolder: Trends
 		lineageTag: e54266b4-518d-5c04-aa1e-7c230024c651
 
-	/// Average salt per 100 g, weighted by products.
 	measure 'Avg Salt g' = DIVIDE ( SUMX ( 'Category Trends', 'Category Trends'[avg_salt_100g] * 'Category Trends'[Products] ), SUM ( 'Category Trends'[Products] ) )
 		formatString: 0.000
 		displayFolder: Trends
 		lineageTag: 0a8a20e2-980f-5ffb-a58a-74dbc116d767
 
-	/// Average fat per 100 g, weighted by products.
 	measure 'Avg Fat g' = DIVIDE ( SUMX ( 'Category Trends', 'Category Trends'[avg_fat_100g] * 'Category Trends'[Products] ), SUM ( 'Category Trends'[Products] ) )
 		formatString: 0.00
 		displayFolder: Trends
 		lineageTag: 29dac94b-5d34-5b48-a674-c26fa15c0b93
 
-	/// Average number of additives per product.
 	measure 'Avg Additives' = DIVIDE ( SUMX ( 'Category Trends', 'Category Trends'[avg_additives] * 'Category Trends'[Products] ), SUM ( 'Category Trends'[Products] ) )
 		formatString: 0.00
 		displayFolder: Trends
 		lineageTag: 306ef85e-f004-56a2-ae51-5874a14d0973
 
-	/// Share of products with less sugar than 13 weeks earlier.
 	measure '% Lower Sugar vs Last Quarter' =
 			VAR LastWeek = MAX ( 'Category Trends'[Week] )
 			RETURN
@@ -103,7 +90,6 @@ table 'Key Measures'
 		displayFolder: Trends
 		lineageTag: e8a41ec6-f354-5129-8742-6f8fc3bf85d4
 
-	/// Share of products with more sugar than 13 weeks earlier.
 	measure '% Higher Sugar vs Last Quarter' =
 			VAR LastWeek = MAX ( 'Category Trends'[Week] )
 			RETURN
@@ -115,43 +101,36 @@ table 'Key Measures'
 		displayFolder: Trends
 		lineageTag: 62192cb8-9558-5ccf-856f-ab7b6505fb92
 
-	/// Records checked by the quality rules (every record is checked by every record rule).
 	measure 'Records Checked' = CALCULATE ( SUM ( 'Data Quality'[Records Checked] ), 'Data Quality'[Rule] = "ean_checksum" )
 		formatString: #,0
 		displayFolder: Data Quality
 		lineageTag: 171dfe57-96d8-572d-b472-50a531ec945a
 
-	/// Rule failures.
 	measure 'Records Failed' = SUM ( 'Data Quality'[Records Failed] )
 		formatString: #,0
 		displayFolder: Data Quality
 		lineageTag: 206c8e8f-e513-527a-aa9e-972ae81a8cc1
 
-	/// Share of records that pass a rule.
 	measure 'DQ Pass Rate' = 1 - DIVIDE ( SUM ( 'Data Quality'[Records Failed] ), SUM ( 'Data Quality'[Records Checked] ) )
 		formatString: 0.0%
 		displayFolder: Data Quality
 		lineageTag: 2ddaa570-9793-5fc5-871e-fff64d885734
 
-	/// Share of records that fail a rule.
 	measure 'DQ Fail Rate' = DIVIDE ( SUM ( 'Data Quality'[Records Failed] ), SUM ( 'Data Quality'[Records Checked] ) )
 		formatString: 0.00%
 		displayFolder: Data Quality
 		lineageTag: 6b10af55-059f-5ded-a49c-def77ba6b68b
 
-	/// Pass rate of the rule that fails most often.
 	measure 'Lowest Rule Pass Rate' = MINX ( VALUES ( 'Data Quality'[Rule] ), [DQ Pass Rate] )
 		formatString: 0.0%
 		displayFolder: Data Quality
 		lineageTag: 3b69cdb8-3179-59fc-8ce8-54c1d8dae459
 
-	/// Net quantity of a product version in g or ml.
 	measure 'Net Quantity' = MIN ( 'Product History'[Quantity Value] )
 		formatString: #,0.##
 		displayFolder: Products
 		lineageTag: 070515be-184c-5fd8-a725-3cef45b0e5db
 
-	/// Product name for the drill-through page.
 	measure 'Selected Product' = SELECTEDVALUE ( Products[Product], "Several products" )
 		displayFolder: Products
 		lineageTag: ebd61e63-9e75-5527-8fa2-d2ec20a0cf62

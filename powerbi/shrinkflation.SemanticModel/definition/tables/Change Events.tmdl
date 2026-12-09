@@ -1,4 +1,3 @@
-/// One row per changed field between two product versions, with the AI label.
 table 'Change Events'
 	lineageTag: e3b0eead-28c3-5cab-8fa9-cf4b61836f1e
 

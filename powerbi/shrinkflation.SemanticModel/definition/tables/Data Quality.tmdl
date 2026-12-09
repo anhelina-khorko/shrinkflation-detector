@@ -1,4 +1,3 @@
-/// Records checked and failed per quality rule and category.
 table 'Data Quality'
 	lineageTag: d79dba21-33a0-55b7-83eb-1311d69217fb
 

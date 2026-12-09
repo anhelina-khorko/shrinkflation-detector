@@ -1,4 +1,3 @@
-/// Current version of every tracked product.
 table Products
 	lineageTag: 460e1bcd-851d-5f40-84ca-24243738e7a1
 

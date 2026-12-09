@@ -1,4 +1,3 @@
-/// Weekly as-of averages per category and the share of products whose sugar changed vs 13 weeks earlier.
 table 'Category Trends'
 	lineageTag: 7f2c6cd0-5bfd-5ff4-87ad-d40ce7a9ef87
 

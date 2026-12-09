@@ -1,4 +1,3 @@
-/// SCD Type 2 history: one row per product version.
 table 'Product History'
 	lineageTag: 4e7ad4ad-661f-5bbe-b9c3-41cfb73a6cbc
 
