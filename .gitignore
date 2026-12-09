@@ -10,3 +10,4 @@ metastore_db/
 derby.log
 powerbi/**/.pbi/localSettings.json
 powerbi/**/.pbi/cache.abf
+*.egg-info/
