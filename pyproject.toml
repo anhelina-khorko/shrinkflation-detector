@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "shrinkflation"
+version = "0.1.0"
+description = "Daily pipeline that detects pack size and recipe changes in Open Food Facts data"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+ingest = ["requests>=2.32", "pyarrow>=17", "pandas>=2.2", "duckdb>=1.1", "databricks-sdk>=0.40"]
+spark = ["pyspark>=3.5", "delta-spark>=3.2"]
+ai = ["torch>=2.5", "transformers>=4.46", "accelerate>=1.0", "scikit-learn>=1.5"]
+dev = ["pytest>=8.3"]
+
+[project.scripts]
+shrinkflation = "shrinkflation.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+shrinkflation = ["sql/*.sql"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["spark: tests that need a local Spark session with Delta Lake"]

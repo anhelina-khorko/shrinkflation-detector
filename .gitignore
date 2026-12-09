@@ -1,0 +1,12 @@
+data/
+.env
+.venv/
+__pycache__/
+.pytest_cache/
+.ipynb_checkpoints/
+.databricks/
+spark-warehouse/
+metastore_db/
+derby.log
+powerbi/**/.pbi/localSettings.json
+powerbi/**/.pbi/cache.abf
