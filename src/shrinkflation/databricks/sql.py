@@ -44,14 +44,15 @@ def query_arrow(statement, timeout_s=900):
         raise RuntimeError(f"{response.status.state}: {response.status.error.message if response.status.error else ''}")
 
     tables = []
-    chunk = response.result
-    while chunk is not None:
+    for index in range(response.manifest.total_chunk_count or 0):
+        if index == 0 and response.result:
+            chunk = response.result
+        else:
+            chunk = w.statement_execution.get_statement_result_chunk_n(response.statement_id, index)
         for link in chunk.external_links or []:
-            data = requests.get(link.external_link, timeout=300).content
-            tables.append(pa.ipc.open_stream(data).read_all())
-        if chunk.next_chunk_index is None:
-            break
-        chunk = w.statement_execution.get_statement_result_chunk_n(response.statement_id, chunk.next_chunk_index)
+            if link.chunk_index == index:
+                data = requests.get(link.external_link, timeout=300).content
+                tables.append(pa.ipc.open_stream(data).read_all())
     if not tables:
         columns = response.manifest.schema.columns or []
         return pa.table({c.name: pa.array([], type=pa.string()) for c in columns})
