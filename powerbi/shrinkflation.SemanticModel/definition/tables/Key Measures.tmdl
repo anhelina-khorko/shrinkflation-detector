@@ -92,15 +92,25 @@ table 'Key Measures'
 		lineageTag: 306ef85e-f004-56a2-ae51-5874a14d0973
 
 	/// Share of products with less sugar than 13 weeks earlier.
-	measure '% Lower Sugar vs Last Quarter' = VAR LastWeek = MAX ( 'Category Trends'[Week] )
-		RETURN CALCULATE ( DIVIDE ( SUM ( 'Category Trends'[sugar_down_13w] ), SUM ( 'Category Trends'[sugar_compared_13w] ) ), 'Category Trends'[Week] = LastWeek )
+	measure '% Lower Sugar vs Last Quarter' =
+			VAR LastWeek = MAX ( 'Category Trends'[Week] )
+			RETURN
+			    CALCULATE (
+			        DIVIDE ( SUM ( 'Category Trends'[sugar_down_13w] ), SUM ( 'Category Trends'[sugar_compared_13w] ) ),
+			        'Category Trends'[Week] = LastWeek
+			    )
 		formatString: 0.0%
 		displayFolder: Trends
 		lineageTag: e8a41ec6-f354-5129-8742-6f8fc3bf85d4
 
 	/// Share of products with more sugar than 13 weeks earlier.
-	measure '% Higher Sugar vs Last Quarter' = VAR LastWeek = MAX ( 'Category Trends'[Week] )
-		RETURN CALCULATE ( DIVIDE ( SUM ( 'Category Trends'[sugar_up_13w] ), SUM ( 'Category Trends'[sugar_compared_13w] ) ), 'Category Trends'[Week] = LastWeek )
+	measure '% Higher Sugar vs Last Quarter' =
+			VAR LastWeek = MAX ( 'Category Trends'[Week] )
+			RETURN
+			    CALCULATE (
+			        DIVIDE ( SUM ( 'Category Trends'[sugar_up_13w] ), SUM ( 'Category Trends'[sugar_compared_13w] ) ),
+			        'Category Trends'[Week] = LastWeek
+			    )
 		formatString: 0.0%
 		displayFolder: Trends
 		lineageTag: 62192cb8-9558-5ccf-856f-ab7b6505fb92
