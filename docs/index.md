@@ -34,6 +34,7 @@ The 20 most recent candidates from any week. Old since is the date of the versio
 | [Pepsi](https://world.openfoodfacts.org/product/4062139025251) | Pepsi | Soft drinks | 1.5 l | 2026-03-26 | 1.25 l | -16.7% | 2026-06-01 |
 | [Haferflocken kernig](https://world.openfoodfacts.org/product/4061464912014) | Golden Bridge | Breakfast cereals | 500 g | 2026-04-14 | 412 g | -17.6% | 2026-05-28 |
 | [Zarte Haferflocken](https://world.openfoodfacts.org/product/4061464911895) | Golden Bridge | Breakfast cereals | 500 g | 2026-01-18 | 333 g | -33.4% | 2026-05-22 |
+{: .nowrap}
 
 ## Recipe changes
 

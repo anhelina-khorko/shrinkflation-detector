@@ -16,3 +16,11 @@
 table {
   font-size: 13px;
 }
+
+table.nowrap td {
+  white-space: nowrap;
+}
+
+table.nowrap td:first-child {
+  white-space: normal;
+}

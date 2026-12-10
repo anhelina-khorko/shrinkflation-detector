@@ -35,9 +35,11 @@ def _link(row):
     return f"[{_cell(row['product_name'], 45) or row['code']}]({row['product_url']})"
 
 
-def _table(headers, rows):
+def _table(headers, rows, nowrap=False):
     lines = ["| " + " | ".join(headers) + " |", "|" + "---|" * len(headers)]
     lines += ["| " + " | ".join(r) + " |" for r in rows]
+    if nowrap:
+        lines.append("{: .nowrap}")
     return "\n".join(lines)
 
 
@@ -99,6 +101,7 @@ def render(week_start, summary, shrink, recipe):
             [[_link(r), _cell(r["brands"], 30), _cell(r["category"]), _cell(r["old_quantity"]),
               f"{r['prev_valid_from']:%Y-%m-%d}", _cell(r["new_quantity"]), f"{r['pct_change']:.1f}%",
               _cell(r["label"])] for _, r in shrink.iterrows()],
+            nowrap=True,
         ))
     else:
         lines.append("No shrinkflation candidates this week.")
@@ -141,6 +144,7 @@ def render_latest(latest):
             [[_link(r), _cell(r["brands"], 30), _cell(r["category"]), _cell(r["old_quantity"]),
               f"{r['prev_valid_from']:%Y-%m-%d}", _cell(r["new_quantity"]), f"{r['pct_change']:.1f}%",
               f"{r['detected_at']:%Y-%m-%d}"] for _, r in latest.iterrows()],
+            nowrap=True,
         ),
         "",
         "",
