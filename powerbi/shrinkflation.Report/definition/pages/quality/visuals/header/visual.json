@@ -3,10 +3,10 @@
   "name": "header",
   "position": {
     "x": 16,
-    "y": 4,
+    "y": 0,
     "z": 0,
-    "width": 820,
-    "height": 76,
+    "width": 1010,
+    "height": 86,
     "tabOrder": 0
   },
   "visual": {
