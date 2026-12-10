@@ -119,11 +119,40 @@ def render(week_start, summary, shrink, recipe):
     return "\n".join(lines)
 
 
-def write_index(output):
+def latest_candidates(limit=20):
+    return query_df(f"""
+        SELECT *
+        FROM {qualified('gold_shrinkflation_candidates')}
+        WHERE is_strong_candidate
+        ORDER BY detected_at DESC
+        LIMIT {limit}
+    """)
+
+
+def render_latest(latest):
+    return "\n".join([
+        "## Latest pack size candidates",
+        "",
+        f"The {len(latest)} most recent candidates from any week. Old since is the date of the version with the old "
+        "pack size, Detected is the date of the edit that changed it.",
+        "",
+        _table(
+            ["Product", "Brand", "Category", "Old", "Old since", "New", "Change", "Detected"],
+            [[_link(r), _cell(r["brands"], 30), _cell(r["category"]), _cell(r["old_quantity"]),
+              f"{r['prev_valid_from']:%Y-%m-%d}", _cell(r["new_quantity"]), f"{r['pct_change']:.1f}%",
+              f"{r['detected_at']:%Y-%m-%d}"] for _, r in latest.iterrows()],
+        ),
+        "",
+        "",
+    ])
+
+
+def write_index(output, latest):
     archive = sorted((output / "digest").glob("*.md"), reverse=True)
-    latest = archive[0].read_text(encoding="utf-8") if archive else "No digest yet."
     links = "\n".join(f"- [{p.stem}](digest/{p.stem}.html)" for p in archive)
-    page = latest.replace("# What changed", "# Shrinkflation watch: what changed", 1)
+    page = archive[0].read_text(encoding="utf-8")
+    page = page.replace("# What changed", "# Shrinkflation watch: what changed", 1)
+    page = page.replace("## Recipe changes", render_latest(latest) + "## Recipe changes", 1)
     (output / "index.md").write_text(f"{page}\n## Archive\n\n{links}\n", encoding="utf-8")
 
 
@@ -133,5 +162,5 @@ def build_digest(output, week=None):
     path = Path(output) / "digest" / f"{week_start:%G-W%V}.md"
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(render(week_start, summary, shrink, recipe), encoding="utf-8")
-    write_index(Path(output))
+    write_index(Path(output), latest_candidates())
     return path

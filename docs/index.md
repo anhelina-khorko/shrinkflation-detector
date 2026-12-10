@@ -8,6 +8,33 @@ Results are **candidates found in community data**, not claims about brands: Ope
 
 No shrinkflation candidates this week.
 
+## Latest pack size candidates
+
+The 20 most recent candidates from any week. Old since is the date of the version with the old pack size, Detected is the date of the edit that changed it.
+
+| Product | Brand | Category | Old | Old since | New | Change | Detected |
+|---|---|---|---|---|---|---|---|
+| [Strawberry banana Granola](https://world.openfoodfacts.org/product/0013971005684) | Bare | Breakfast cereals | 312 g | 2026-04-30 | 300 g | -3.9% | 2026-10-29 |
+| [Zarte Haferflocken](https://world.openfoodfacts.org/product/4061464911895) | Golden Bridge | Breakfast cereals | 500 g | 2026-08-25 | 358 g | -28.4% | 2026-10-12 |
+| [Cornflakes](https://world.openfoodfacts.org/product/7610800322368) | Prix garantie | Breakfast cereals | 500 g | 2026-04-01 | 480 g | -4.0% | 2026-10-11 |
+| [Yogurt total 0% grassi](https://world.openfoodfacts.org/product/5201054016503) | Fage | Yogurts | 500 g | 2026-03-02 | 450 g | -10.0% | 2026-10-02 |
+| [Nacho Cheese Flavored Tortilla Chips](https://world.openfoodfacts.org/product/0028400517799) | Doritos | Crisps | 450 g | 2026-04-27 | 411 g | -8.7% | 2026-09-29 |
+| [Hipro skyr stijl stracciatella](https://world.openfoodfacts.org/product/8713788123787) | Danone | Yogurts | 450 g | 2026-07-28 | 400 g | -11.1% | 2026-09-29 |
+| [Bio Chefir 3,3% grasime](https://world.openfoodfacts.org/product/5941065014562) | napolact | Yogurts | 351 g | 2026-06-22 | 330 g | -6.0% | 2026-09-28 |
+| [yaourt aromatisé goût banane](https://world.openfoodfacts.org/product/6191442500037) | Natilait | Yogurts | 110 g | 2022-10-09 | 100 g | -9.1% | 2026-09-21 |
+| [Bio Limonade Himbeere-Brombeere](https://world.openfoodfacts.org/product/90097980) | Vöslauer | Soft drinks | 750 ml | 2026-06-30 | 500 ml | -33.3% | 2026-09-05 |
+| [Chocapic](https://world.openfoodfacts.org/product/8410100026312) | Nestlé | Breakfast cereals | 430 g | 2026-04-06 | 375 g | -12.8% | 2026-08-29 |
+| [Deniz Tuzu ve Trüf Mantarı Tadında Patates C…](https://world.openfoodfacts.org/product/8690624106343) | Lay's | Crisps | 130 g | 2026-06-08 | 125 g | -3.9% | 2026-08-23 |
+| [Dairy milk Roast almonds](https://world.openfoodfacts.org/product/7622210400291) | Cadbury | Chocolate | 160 g | 2025-11-02 | 130 g | -18.8% | 2026-07-23 |
+| [Amul Curd](https://world.openfoodfacts.org/product/8901262202381) | Amul | Yogurts | 800 g | 2026-04-21 | 700 g | -12.5% | 2026-07-22 |
+| [Mister Potato Crisps](https://world.openfoodfacts.org/product/9557062331142) | Mamee | Crisps | 150 g | 2025-09-16 | 125 g | -16.7% | 2026-07-10 |
+| [Guacamole flavored tortilla chips](https://world.openfoodfacts.org/product/0193968564575) | Member Mark | Crisps | 544.31 g | 2026-06-15 | 510.291 g | -6.2% | 2026-06-30 |
+| [Haferflocken kernig](https://world.openfoodfacts.org/product/4061464912014) | Golden Bridge | Breakfast cereals | 412 g | 2026-05-28 | 246 g | -40.3% | 2026-06-25 |
+| [Raspelschokolade Zartbitter](https://world.openfoodfacts.org/product/4056489005780) | Belbake | Chocolate | 55 g | 2026-03-26 | 50 g | -9.1% | 2026-06-05 |
+| [Pepsi](https://world.openfoodfacts.org/product/4062139025251) | Pepsi | Soft drinks | 1.5 l | 2026-03-26 | 1.25 l | -16.7% | 2026-06-01 |
+| [Haferflocken kernig](https://world.openfoodfacts.org/product/4061464912014) | Golden Bridge | Breakfast cereals | 500 g | 2026-04-14 | 412 g | -17.6% | 2026-05-28 |
+| [Zarte Haferflocken](https://world.openfoodfacts.org/product/4061464911895) | Golden Bridge | Breakfast cereals | 500 g | 2026-01-18 | 333 g | -33.4% | 2026-05-22 |
+
 ## Recipe changes
 
 Changes labeled as real reformulation: 354 (data corrections: 805).
