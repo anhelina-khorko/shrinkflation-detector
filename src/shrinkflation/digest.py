@@ -95,9 +95,10 @@ def render(week_start, summary, shrink, recipe):
     ]
     if len(shrink):
         lines.append(_table(
-            ["Product", "Brand", "Category", "Old", "New", "Change", "Label"],
+            ["Product", "Brand", "Category", "Old", "Old since", "New", "Change", "Label"],
             [[_link(r), _cell(r["brands"], 30), _cell(r["category"]), _cell(r["old_quantity"]),
-              _cell(r["new_quantity"]), f"{r['pct_change']:.1f}%", _cell(r["label"])] for _, r in shrink.iterrows()],
+              f"{r['prev_valid_from']:%Y-%m-%d}", _cell(r["new_quantity"]), f"{r['pct_change']:.1f}%",
+              _cell(r["label"])] for _, r in shrink.iterrows()],
         ))
     else:
         lines.append("No shrinkflation candidates this week.")

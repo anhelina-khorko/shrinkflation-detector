@@ -18,6 +18,15 @@ table 'Shrinkflation Candidates'
 
 		annotation SummarizationSetBy = User
 
+	column 'Old Since'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: deb255fd-bb7b-4164-a4b2-6626dad1aa25
+		summarizeBy: none
+		sourceColumn: Old Since
+
+		annotation SummarizationSetBy = User
+
 	column 'New Quantity'
 		dataType: string
 		lineageTag: a99a0b1a-7439-5cbc-9d3d-86a41b5fe9ac
@@ -88,9 +97,9 @@ table 'Shrinkflation Candidates'
 			    CatalogData = Source{[Name = DatabricksCatalog, Kind = "Database"]}[Data],
 			    SchemaData = CatalogData{[Name = DatabricksSchema, Kind = "Schema"]}[Data],
 			    Data = SchemaData{[Name = "gold_shrinkflation_candidates", Kind = "Table"]}[Data],
-			    SelectedColumns = Table.SelectColumns(Data, {"code", "old_quantity", "new_quantity", "pct_change", "detected_at", "detected_week", "editor_type", "is_strong_candidate", "product_url"}),
-			    TypedColumns = Table.TransformColumnTypes(SelectedColumns, {{"code", type text}, {"old_quantity", type text}, {"new_quantity", type text}, {"pct_change", type number}, {"detected_at", type datetime}, {"detected_week", type date}, {"editor_type", type text}, {"is_strong_candidate", type logical}, {"product_url", type text}}),
-			    RenamedColumns = Table.RenameColumns(TypedColumns, {{"old_quantity", "Old Quantity"}, {"new_quantity", "New Quantity"}, {"pct_change", "Pack Size Change %"}, {"detected_at", "Detected At"}, {"detected_week", "Detected Week"}, {"editor_type", "Editor Type"}, {"is_strong_candidate", "Strong Candidate"}, {"product_url", "Product URL"}})
+			    SelectedColumns = Table.SelectColumns(Data, {"code", "old_quantity", "prev_valid_from", "new_quantity", "pct_change", "detected_at", "detected_week", "editor_type", "is_strong_candidate", "product_url"}),
+			    TypedColumns = Table.TransformColumnTypes(SelectedColumns, {{"code", type text}, {"old_quantity", type text}, {"prev_valid_from", type datetime}, {"new_quantity", type text}, {"pct_change", type number}, {"detected_at", type datetime}, {"detected_week", type date}, {"editor_type", type text}, {"is_strong_candidate", type logical}, {"product_url", type text}}),
+			    RenamedColumns = Table.RenameColumns(TypedColumns, {{"old_quantity", "Old Quantity"}, {"prev_valid_from", "Old Since"}, {"new_quantity", "New Quantity"}, {"pct_change", "Pack Size Change %"}, {"detected_at", "Detected At"}, {"detected_week", "Detected Week"}, {"editor_type", "Editor Type"}, {"is_strong_candidate", "Strong Candidate"}, {"product_url", "Product URL"}})
 			in
 			    RenamedColumns
 

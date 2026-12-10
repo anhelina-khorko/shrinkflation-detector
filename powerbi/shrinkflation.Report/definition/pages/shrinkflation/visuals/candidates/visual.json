@@ -71,6 +71,19 @@
               "queryRef": "Shrinkflation Candidates.Old Quantity",
               "nativeQueryRef": "Old Quantity",
               "displayName": "Old"
+            },            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Shrinkflation Candidates"
+                    }
+                  },
+                  "Property": "Old Since"
+                }
+              },
+              "queryRef": "Shrinkflation Candidates.Old Since",
+              "nativeQueryRef": "Old Since"
             },
             {
               "field": {
